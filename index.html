@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riyada - Egyptian Real Estate Investment Platform</title>
+  <meta name="description"
+    content="Invest in Egyptian real estate through Sharia-compliant Murabaha financing. Guaranteed returns, transparent processes, and Islamic finance principles." />
+  <meta name="keywords"
+    content="real estate, investment, Egypt, Murabaha, Sharia compliant, Islamic finance, property investment" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Cairo:wght@200;300;400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Arabic Font Support */
+    :root {
+      --font-arabic: 'Cairo', system-ui, sans-serif;
+      --font-english: 'Inter', system-ui, sans-serif;
+    }
+
+    [dir="rtl"] {
+      font-family: var(--font-arabic);
+    }
+
+    [dir="ltr"] {
+      font-family: var(--font-english);
+    }
+
+    /* Ensure Arabic text displays correctly */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    [lang="ar"],
+    [lang="ar"] * {
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+
+    /* Force Arabic font for specific elements */
+    .arabic-text {
+      font-family: 'Cairo', system-ui, sans-serif !important;
+    }
+
+    /* Loading State */
+    #loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a2332 0%, #243b53 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid #334e68;
+      border-top: 3px solid #eab308;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading">
+    <div class="loading-spinner"></div>
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <script>
+    // Hide loading screen when page loads
+    window.addEventListener('load', () => {
+      document.getElementById('loading').style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>
